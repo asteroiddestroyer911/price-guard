@@ -188,3 +188,59 @@ fn recoverable_feed_failure_only_loses_one_vote() {
     f.set(2, 404, 100);
     assert_eq!(f.guard().price(), 402);
 }
+
+#[test]
+fn median_is_the_middle_vote_in_every_order() {
+    let f = Fixture::new([18; 3]);
+    for prices in [
+        [1000, 1001, 1010],
+        [1000, 1010, 1001],
+        [1001, 1000, 1010],
+        [1001, 1010, 1000],
+        [1010, 1000, 1001],
+        [1010, 1001, 1000],
+    ] {
+        for (i, price) in prices.into_iter().enumerate() {
+            f.set(i as u32, price, 100);
+        }
+        assert_eq!(f.guard().price(), 1001);
+    }
+}
+
+#[test]
+fn stale_outlier_drops_and_two_votes_still_must_agree() {
+    let f = Fixture::new([18; 3]);
+    f.set(0, 10_001, 100);
+    f.set(1, i128::MAX, 89);
+    f.set(2, 10_101, 100);
+    assert_eq!(f.guard().price(), 10_051);
+    f.set(2, 10_102, 100);
+    f.error(GuardError::SpreadExceeded);
+}
+
+mod incompatible {
+    use super::*;
+
+    #[contract]
+    pub struct WrongType;
+
+    #[contractimpl]
+    impl WrongType {
+        pub fn read() -> u32 {
+            5
+        }
+    }
+}
+
+#[test]
+fn malformed_quote_cannot_cast_a_vote() {
+    let f = Fixture::new([18; 3]);
+    let mut cfg = f.guard().config();
+    cfg.sources
+        .set(2, f.env.register(incompatible::WrongType, ()));
+    f.set(0, 5, 100);
+    f.guard().configure(&cfg);
+    f.error(GuardError::InsufficientFresh);
+    f.set(1, 5, 100);
+    assert_eq!(f.guard().price(), 5);
+}
