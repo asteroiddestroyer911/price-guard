@@ -1,0 +1,70 @@
+{
+  "network": "testnet",
+  "admin": "GCEPTONJBRETZVJCATXB77LSHMMRGEKNTR2GA3UDAZA3LFVIRWHCNCVT",
+  "decimals": [
+    2,
+    7,
+    8
+  ],
+  "maxAge": 600,
+  "maxSpreadBps": 200,
+  "uploads": {
+    "mock_oracle": {
+      "hash": "4e39ee2d5fb7279773e48597561d3da9e72fe8e1ed0a214846b20d74f17048e0",
+      "ledger": 6553923,
+      "wasmHash": "c5308e792fb3dc5e4e74dbf806678f8563c9ac51a444f8e3b8642aeb90f56d2e"
+    },
+    "guard": {
+      "hash": "0a6dc4978c334bd0817eb8d5558a13590d252385404c0e89d58137a358d111a7",
+      "ledger": 6553924,
+      "wasmHash": "2401425bb68e708e5d6e67f101af3e1a51d04713dae409e7545f1a6270d5021f"
+    },
+    "vault": {
+      "hash": "446ab3023970e4ab83501fdbaafcf365ff5e2090870fee060b51a25b51bfd22a",
+      "ledger": 6553925,
+      "wasmHash": "ebab1e2bc407ae0a43a954470411d191a87e9a52104952e89cce86d036554cac"
+    },
+    "sandbox": {
+      "hash": "3578dd8a1275d1b117aab74c07fc9461e416596723e24094edb385f29754be56",
+      "ledger": 6553926,
+      "wasmHash": "ec0a1b6f01006d7cf786b7c4e9fa17cd51711d406a3274a083ff2fd976292779"
+    }
+  },
+  "contracts": {
+    "sandbox": {
+      "id": "CD3SZZ4ZCCWLIV7KC36K3WMRKBKA62WAMP6HKSL5YJHLA2IVKZQ5IFR2",
+      "hash": "4e1a878ee642e8708f86085fbc6c0c593a4b4da7fe90f1e8f81c2629ad94fb47",
+      "ledger": 6553927
+    },
+    "oracle0": {
+      "id": "CBGAJJ6VGDEEO3O6ATL3B2H5W74NKGCYLFNPGKFI3275ULRPKWRUXZ5Q",
+      "hash": "4cf9ab41aad378ccd4425cf8776ab1e23762cb118bc10a52464ed107e458a0ac",
+      "ledger": 6553928
+    },
+    "oracle1": {
+      "id": "CBE3IM3XBYTICAZQC2ARXE3KR7OK73YVXR3T3XN2AZAD5VVECR3VZTQN",
+      "hash": "7c683ed6bb07f22c37430dae35940eb28b998457e131a8d83cb2f720f8f23a84",
+      "ledger": 6553929
+    },
+    "oracle2": {
+      "id": "CCARKUC7M4B4F2P3EQP363AUGF7SX6KP4UPVYZVDZYPCQFJNG5BS3SE2",
+      "hash": "425013ff5ad0456bdb81df8b9d11c4d93e145319d22e62a1413d749b21577f74",
+      "ledger": 6553930
+    },
+    "guard": {
+      "id": "CAMR4PKK4TCCXCWPKFJPMGFEESAWOG4DB775HRP373U4O5EASEOS23EZ",
+      "hash": "174b5308b3d923452b33f12e81de4d0a61c5399b51659df889cc514105140420",
+      "ledger": 6553931
+    },
+    "vault": {
+      "id": "CCISUIXTRCQJ2WCFRIU5WB44AWDGEAI6SXNO2KPOZH44ITOSMUR5YCZN",
+      "hash": "9542e3140ed53c078e741c22d8c464d8311c79e117fffec1ee0fcd9700ff45cf",
+      "ledger": 6553932
+    }
+  },
+  "binding": {
+    "hash": "e42a6939159748fdc851993bf2862246d8e79aeaf1ae510af48049a3b7421216",
+    "ledger": 6553933,
+    "value": null
+  }
+}
