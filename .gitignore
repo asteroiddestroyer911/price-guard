@@ -1,0 +1,17 @@
+.env
+.env.*
+.stellar/
+.soroban/
+.local/
+.secrets/
+*secret*
+*seed*
+*.key
+*.pem
+*.p12
+*.keystore
+target/
+node_modules/
+test_snapshots/
+*.log
+.DS_Store
