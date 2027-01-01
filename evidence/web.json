@@ -1,0 +1,19 @@
+{
+  "url": "https://asteroiddestroyer911.github.io/price-guard/",
+  "funding": [
+    "4c8bc1102c96335dceef336b144122474c7f2e71e2ceab55e561181274932eb3",
+    "9aa7cf5f117ad5966e7d0b703a5df4feb0f565d54300c097ceeb6ede13dbd661"
+  ],
+  "normal": {
+    "set": "c422e1ffa0d0cf424d1ea137b93c9e66125ff7dfedc674aa2df7b2e6168627c8",
+    "borrow": "9db5c6ab4bd643e9cdedc356f8edd1fdf41a33f0536a2ca8edc08e50e37953b5"
+  },
+  "manipulated": {
+    "set": "34b0798d797dad5c7e451ca90f70362e11a05a3f5a1d0cd2b0a9ce1792cf4f3d",
+    "borrow": "e08e2fbb314d999e07b7828e37579c5a7e81cd812409287eb7ff1e371d4e51f4"
+  },
+  "stale": {
+    "set": "257ec32f12dd29972d7bec5c41f71080563d041df8cae46077b2fc81b48387b5",
+    "borrow": "d8f3b4bbaa8519b02e566afa1fd5c5e9ef47bdd0b832fc927cd6705b571cbe88"
+  }
+}
