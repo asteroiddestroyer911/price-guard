@@ -12,16 +12,30 @@ const run = load(dir + '/demo.json');
 assert.equal(run.vault, contracts.vault.id);
 await checkNetwork();
 
-for (const name of ['oracle0', 'oracle1', 'oracle2', 'guard', 'vault']) {
+const sources = [contracts.oracle0.id, contracts.oracle1.id, contracts.oracle2.id];
+const args = {
+  oracle0: [deployment.admin, deployment.decimals[0]],
+  oracle1: [deployment.admin, deployment.decimals[1]],
+  oracle2: [deployment.admin, deployment.decimals[2]],
+  guard: [deployment.admin, {
+    max_age: BigInt(deployment.maxAge), max_spread_bps: deployment.maxSpreadBps, sources,
+  }],
+  vault: [contracts.guard.id],
+};
+for (const [name, expectedArgs] of Object.entries(args)) {
   const id = contracts[name].id;
   const wasm = await server.getContractWasmByContractId(id);
   const code = name.startsWith('oracle') ? 'mock_oracle' : name;
   assert.equal(createHash('sha256').update(wasm).digest('hex'), uploads[code].wasmHash);
-  console.log('Wasm matched', name, id);
+  const { receipt, func } = await confirmedOperation(contracts[name]);
+  assert.equal(scValToNative(receipt.returnValue), id);
+  assert.equal(func.type, 'hostFunctionTypeCreateContractV2');
+  assert.deepEqual(func.value.constructorArgs.map(scValToNative), expectedArgs);
+  console.log('Wasm and constructor matched', name, id);
 }
 
 // Verify the actual call (including its target and arguments), not just inclusion.
-async function confirm(record, operation) {
+async function confirmedOperation(record) {
   const receipt = await server.getTransaction(record.hash);
   assert.equal(receipt.status, 'SUCCESS', `${record.hash}: ${receipt.status}. Check RPC history or rerun demo.`);
   assert.equal(receipt.ledger, record.ledger);
@@ -29,7 +43,12 @@ async function confirm(record, operation) {
   assert.equal(Buffer.from(tx.hash()).toString('hex'), record.hash);
   assert.equal(tx.source, deployment.admin);
   assert.equal(tx.operations.length, 1);
-  assert.deepEqual(tx.operations[0].func.toXdr(), operation.body.value.hostFunction.toXdr());
+  return { receipt, func: tx.operations[0].func };
+}
+
+async function confirm(record, operation) {
+  const { receipt, func } = await confirmedOperation(record);
+  assert.deepEqual(func.toXdr(), operation.body.value.hostFunction.toXdr());
   return receipt;
 }
 
