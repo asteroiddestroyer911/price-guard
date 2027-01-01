@@ -1,0 +1,1 @@
+export default {"id":"CD3SZZ4ZCCWLIV7KC36K3WMRKBKA62WAMP6HKSL5YJHLA2IVKZQ5IFR2","decimals":[2,7,8],"maxAge":600,"maxSpreadBps":200};
