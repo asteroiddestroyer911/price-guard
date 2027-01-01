@@ -1,0 +1,55 @@
+{
+  "network": "testnet",
+  "admin": "GCEPTONJBRETZVJCATXB77LSHMMRGEKNTR2GA3UDAZA3LFVIRWHCNCVT",
+  "decimals": [
+    2,
+    7,
+    8
+  ],
+  "maxAge": 600,
+  "maxSpreadBps": 200,
+  "uploads": {
+    "mock_oracle": {
+      "hash": "6a465ee72134cbbd2f03e80b1b155693473381737f6ba30b4c6030ee69a0a0ea",
+      "ledger": 6553766,
+      "wasmHash": "c5308e792fb3dc5e4e74dbf806678f8563c9ac51a444f8e3b8642aeb90f56d2e"
+    },
+    "guard": {
+      "hash": "543a78b887ecc35a48128249b0b28632943a4f0ead6adb0721bba2c9afb79c78",
+      "ledger": 6553767,
+      "wasmHash": "2401425bb68e708e5d6e67f101af3e1a51d04713dae409e7545f1a6270d5021f"
+    },
+    "vault": {
+      "hash": "dd59abbf033a754134fe240c3760acc88821adf1f9a20da2b19234de4a27102d",
+      "ledger": 6553768,
+      "wasmHash": "ebab1e2bc407ae0a43a954470411d191a87e9a52104952e89cce86d036554cac"
+    }
+  },
+  "contracts": {
+    "oracle0": {
+      "id": "CB45W6LXTWKLANLLYYSSOZRS7JCBCE4HP3AAJ22QOINFDTUB2LCZF6MU",
+      "hash": "30763cacf4480d939032512129a45af380f351e9a0e96b9379ab7b03d527c00b",
+      "ledger": 6553769
+    },
+    "oracle1": {
+      "id": "CDEYEL6CPKDXVQANY45A3KPBSOWNOVHZITRO4AY3LG4PDL4YSXFSSUF2",
+      "hash": "319a08d3f1e7806185f53678fe95b6d6f4bbe1f0537fef40852fbb2d4fd6eec6",
+      "ledger": 6553770
+    },
+    "oracle2": {
+      "id": "CA2FU3SIQYKTXWFCGKORUR64XF34TMKHDOYGYPAOSAH7HSXKBYN637EN",
+      "hash": "39fdadf9829ccdc4453d3a9d4d6e18007c919476b0f0e84716ff04111b22fb08",
+      "ledger": 6553771
+    },
+    "guard": {
+      "id": "CBLJS4GP6JRTHLDNOLMSN25ZOI3TPWQNJIUDNBMVYS7CSJWVYO6P6BO3",
+      "hash": "2c437d0e463abbe3c2eb6206b4db7e54eef21ee8f502a3ad7bc2036ab205336c",
+      "ledger": 6553772
+    },
+    "vault": {
+      "id": "CBK2FL3YAJEVYLVSP2XXSOOYLHRKZKF4C4ERVY7MEX3FQXTBG6PAORNU",
+      "hash": "b8054261148c104b135dfa24aa15c21f20389ec52abbe919ba2fe3f7233c59e2",
+      "ledger": 6553773
+    }
+  }
+}
