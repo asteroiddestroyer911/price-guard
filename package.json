@@ -15,5 +15,10 @@
     "demo": "node scripts/demo.mjs",
     "verify": "node scripts/verify.mjs",
     "history": "node scripts/history.mjs"
+  },
+  "overrides": {
+    "@stellar/stellar-sdk": {
+      "axios": "1.22.0"
+    }
   }
 }

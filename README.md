@@ -39,7 +39,7 @@ See [deployment receipts](evidence/deployment.json), [all demo transactions](evi
 
 ## Build and reproduce
 
-Use [Stellar CLI 30.0.1](https://github.com/stellar/stellar-cli/releases/tag/v30.0.1), [Rust via rustup](https://rustup.rs/) and Node.js 22.12+. The lockfiles pin Soroban SDK 30.0.0 and JavaScript SDK 17.4.0. Tested with Rust 1.101.0, Node 22.24.0 and npm 10.9.9 on Linux. See Stellar's [Protocol 30 versions](https://developers.stellar.org/docs/networks/software-versions).
+Use [Stellar CLI 30.0.1](https://github.com/stellar/stellar-cli/releases/tag/v30.0.1), [Rust via rustup](https://rustup.rs/) and Node.js 22.12+. The lockfiles pin Soroban SDK 30.0.0 and JavaScript SDK 17.4.0. An npm override selects Axios 1.22.0 for the SDK to address [two](https://github.com/advisories/GHSA-6746-99mh-37fc) [advisories](https://github.com/advisories/GHSA-26pv-57r2-4g6r). Tested with Rust 1.101.0, Node 22.24.0 and npm 10.9.9 on Linux. See Stellar's [Protocol 30 versions](https://developers.stellar.org/docs/networks/software-versions).
 
 ```sh
 rustup target add wasm32v1-none
