@@ -1,0 +1,50 @@
+{
+  "network": "testnet",
+  "vault": "CBK2FL3YAJEVYLVSP2XXSOOYLHRKZKF4C4ERVY7MEX3FQXTBG6PAORNU",
+  "updates": [
+    {
+      "id": "CB45W6LXTWKLANLLYYSSOZRS7JCBCE4HP3AAJ22QOINFDTUB2LCZF6MU",
+      "raw": "10000",
+      "timestamp": "1798792538",
+      "hash": "c49f94301f3380bb71a52b759dd971b00b98c460b64990122f2b33b94220c5e8",
+      "ledger": 6553777
+    },
+    {
+      "id": "CDEYEL6CPKDXVQANY45A3KPBSOWNOVHZITRO4AY3LG4PDL4YSXFSSUF2",
+      "raw": "1010000000",
+      "timestamp": "1798792548",
+      "hash": "d9bc37ddc26da3abe2094f55a74d46380f35347b91d2ff78499c72d3ce6c402f",
+      "ledger": 6553778
+    },
+    {
+      "id": "CA2FU3SIQYKTXWFCGKORUR64XF34TMKHDOYGYPAOSAH7HSXKBYN637EN",
+      "raw": "10200000000",
+      "timestamp": "1798792553",
+      "hash": "64b9bd041040e2769f5197f06656429e082627ebbfc97ec5de75ae972e255e9f",
+      "ledger": 6553779
+    },
+    {
+      "id": "CA2FU3SIQYKTXWFCGKORUR64XF34TMKHDOYGYPAOSAH7HSXKBYN637EN",
+      "raw": "14000000000",
+      "timestamp": "1798792563",
+      "hash": "80d34ab817d6d260fbd18e0c327e7761707f680160ad81e0a6390c53eb5c6f46",
+      "ledger": 6553781
+    }
+  ],
+  "approved": {
+    "hash": "cacb310ac175ac5c660e8c7757c155ae7e4a54c71837bf909b9f3dd40a651cdd",
+    "ledger": 6553780,
+    "value": [
+      "Approved",
+      "101000000000000000000"
+    ]
+  },
+  "rejected": {
+    "hash": "3ff7b36403ea97b113314d425d9fc6cf89c3315f51ff7d6b30c12b480c2fa930",
+    "ledger": 6553782,
+    "value": [
+      "Rejected",
+      4
+    ]
+  }
+}
