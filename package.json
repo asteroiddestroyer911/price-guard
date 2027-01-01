@@ -15,7 +15,8 @@
     "demo": "node scripts/demo.mjs",
     "verify": "node scripts/verify.mjs",
     "history": "node scripts/history.mjs",
-    "sandbox": "node scripts/deploy.mjs --sandbox"
+    "sandbox": "node scripts/deploy.mjs --sandbox",
+    "web": "node scripts/web.mjs"
   },
   "overrides": {
     "@stellar/stellar-sdk": {

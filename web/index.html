@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://soroban-testnet.stellar.org https://friendbot.stellar.org https://horizon-testnet.stellar.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Price Guard · Stellar testnet sandbox</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="stellar-sdk.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+  <symbol id="spike" viewBox="0 0 24 24"><path d="M2 17h6l4-14 4 14h6M17 6h5M2 6h4"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7M12 7v5l3 2"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><img width="35" height="39" src="mark.svg" alt="">Price Guard</div>
+  <nav><span class="network">Stellar testnet</span>
+    <a href="https://github.com/asteroiddestroyer911/price-guard" target="_blank" rel="noopener">GitHub <svg><use href="#external"/></svg></a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Borrowing sandbox</h1>
+    <p>Price Guard helps lenders block borrowing when oracle prices are stale or disagree.</p>
+  </div>
+  <section aria-label="Price scenarios" class="scenarios">
+    <button disabled data-case="normal" aria-pressed="true"><svg><use href="#pulse"/></svg>Normal prices</button>
+    <button disabled data-case="manipulated" aria-pressed="false"><svg><use href="#spike"/></svg>Manipulated price</button>
+    <button disabled data-case="stale" aria-pressed="false"><svg><use href="#clock"/></svg>Stale prices</button>
+  </section>
+  <section class="board" aria-label="Oracle prices and borrow decision">
+    <div class="oracle">
+      <div class="heading"><h2>Oracle feeds</h2><span id="snapshot">Preview</span></div>
+      <div class="flow">
+        <div id="feeds"></div>
+        <div class="diagram" aria-hidden="true">
+          <svg class="wires" viewBox="0 0 230 240" preserveAspectRatio="none">
+            <path d="M1 40h37q15 0 25 14l32 50q10 16 26 16h109M1 200h37q15 0 25-14l32-50q10-16 26-16M1 120h230"/>
+            <g><circle cx="4" cy="40" r="3"/><circle cx="4" cy="120" r="3"/><circle cx="4" cy="200" r="3"/></g>
+          </svg>
+          <img src="guard.svg" alt="">
+        </div>
+      </div>
+      <div class="policy"><span>Min. fresh <b>2 of 3</b></span><span>Max age <b>10 min</b></span><span>Max spread <b>2%</b></span></div>
+    </div>
+    <div class="decision">
+      <div class="metrics"><div>Feed median<strong id="median">—</strong></div><div>Spread<strong id="spread">—</strong></div></div>
+      <div class="outcome" role="status" aria-live="polite">
+        <h2 id="status">Preparing demo</h2>
+        <p id="reason">Loading the Stellar SDK…</p>
+      </div>
+      <button id="borrow" disabled>Borrow <svg><use href="#arrow"/></svg></button>
+    </div>
+  </section>
+  <div class="notice" role="alert" id="error" hidden></div>
+  <section class="activity">
+    <div class="heading"><h2><svg><use href="#history"/></svg>Transaction history</h2><span id="account">This tab</span></div>
+    <p id="empty">Choose a scenario or borrow to start. A temporary testnet account is funded automatically.</p>
+    <ol id="log"></ol>
+  </section>
+  <footer><span>Open sandbox · Mock feeds · No real funds · Unaudited</span>
+    <a target="_blank" rel="noopener" href="https://github.com/asteroiddestroyer911/price-guard#web-sandbox">How it works <svg><use href="#external"/></svg></a>
+  </footer>
+</main>
+</body>
+</html>

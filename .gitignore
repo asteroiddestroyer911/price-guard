@@ -15,3 +15,4 @@ node_modules/
 test_snapshots/
 *.log
 .DS_Store
+dist/
