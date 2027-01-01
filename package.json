@@ -13,6 +13,7 @@
     "test": "cargo test --workspace --locked",
     "deploy": "node scripts/deploy.mjs",
     "demo": "node scripts/demo.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "history": "node scripts/history.mjs"
   }
 }
