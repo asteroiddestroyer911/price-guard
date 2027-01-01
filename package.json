@@ -12,6 +12,7 @@
     "build": "stellar contract build --locked",
     "test": "cargo test --workspace --locked",
     "deploy": "node scripts/deploy.mjs",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "verify": "node scripts/verify.mjs"
   }
 }

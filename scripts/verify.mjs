@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import {
+  Contract, humanizeEvents, nativeToScVal as sc, Networks, scValToNative, Transaction,
+} from '@stellar/stellar-sdk';
+import { checkNetwork, load, server } from './testnet.mjs';
+
+const dir = process.argv.includes('--local') ? '.local' : 'evidence';
+const deployment = load(dir + '/deployment.json');
+const { contracts, uploads } = deployment;
+const run = load(dir + '/demo.json');
+assert.equal(run.vault, contracts.vault.id);
+await checkNetwork();
+
+for (const name of ['oracle0', 'oracle1', 'oracle2', 'guard', 'vault']) {
+  const id = contracts[name].id;
+  const wasm = await server.getContractWasmByContractId(id);
+  const code = name.startsWith('oracle') ? 'mock_oracle' : name;
+  assert.equal(createHash('sha256').update(wasm).digest('hex'), uploads[code].wasmHash);
+  console.log('Wasm matched', name, id);
+}
+
+// Verify the actual call (including its target and arguments), not just inclusion.
+async function confirm(record, operation) {
+  const receipt = await server.getTransaction(record.hash);
+  assert.equal(receipt.status, 'SUCCESS', `${record.hash}: ${receipt.status}. Check RPC history or rerun demo.`);
+  assert.equal(receipt.ledger, record.ledger);
+  const tx = new Transaction(receipt.envelopeXdr, Networks.TESTNET);
+  assert.equal(Buffer.from(tx.hash()).toString('hex'), record.hash);
+  assert.equal(tx.source, deployment.admin);
+  assert.equal(tx.operations.length, 1);
+  assert.deepEqual(tx.operations[0].func.toXdr(), operation.body.value.hostFunction.toXdr());
+  return receipt;
+}
+
+const updates = run.updates;
+assert.equal(updates.length, 4);
+const sequence = [...updates.slice(0, 3), run.approved, updates[3], run.rejected];
+for (let i = 1; i < sequence.length; ++i) {
+  assert.ok(sequence[i].ledger > sequence[i - 1].ledger);
+}
+
+for (const [i, units] of [100, 101, 102, 140].entries()) {
+  const index = Math.min(i, 2);
+  const update = updates[i];
+  assert.equal(update.id, contracts['oracle' + index].id);
+  assert.equal(BigInt(update.raw), BigInt(units) * 10n ** BigInt(deployment.decimals[index]));
+  await confirm(update, new Contract(update.id).call('set',
+    sc(BigInt(update.raw), { type: 'i128' }), sc(BigInt(update.timestamp), { type: 'u64' })));
+}
+console.log('Four confirmed oracle writes');
+
+async function decision(record, expected) {
+  const receipt = await confirm(record, new Contract(run.vault).call('borrow'));
+  const result = scValToNative(receipt.returnValue);
+  assert.deepEqual(result, expected);
+  assert.deepEqual(record.value, expected.map(v => typeof v === 'bigint' ? String(v) : v));
+  const events = humanizeEvents(receipt.events.contractEventsXdr.flat())
+    .filter(e => e.contractId === run.vault && e.topics[0] === 'borrow');
+  assert.equal(events.length, 1);
+  assert.deepEqual(events[0].data.outcome, expected);
+  console.log(record.hash, events[0].data);
+  return events[0].data.borrows;
+}
+
+const count = await decision(run.approved, ['Approved', 101n * 10n ** 18n]);
+assert.ok(count > 0n);
+assert.equal(await decision(run.rejected, ['Rejected', 4]), count);
+console.log('Verified both decisions. The rejection preserved the borrow count.');
