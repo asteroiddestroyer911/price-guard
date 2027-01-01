@@ -13,3 +13,4 @@ crate-type = ["cdylib", "rlib"]
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
+mock-oracle = { path = "../mock-oracle" }

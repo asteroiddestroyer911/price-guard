@@ -839,6 +839,7 @@ name = "guard"
 version = "0.1.0"
 dependencies = [
  "interface",
+ "mock-oracle",
  "soroban-sdk",
 ]
 
