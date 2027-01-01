@@ -129,4 +129,10 @@ The [shared interface](interface/src/lib.rs) defines `read() -> Option<Quote>` a
 
 In the CLI deployment, all three feeds are admin-controlled mocks for the same assumed pair. They demonstrate different precisions and failure modes. They provide no independent market data, asset identity checks or protection against a dishonest admin. A production integration would need independent adapters and a policy for source and admin risk.
 
+- A single feed can block borrowing: a large spread, price overflow or
+  unsupported decimals makes the guard reject instead of outvoting it.
+  This fails closed but affects availability.
+- The demo vault has no borrower authentication or funds. A real lending
+  integration must add both safely.
+
 The vault is a public counter with no assets, borrower balances, collateral, liquidations or repayment. Unrecoverable host failures such as resource exhaustion can still abort a transaction without an event. The contracts have no automatic TTL renewal. [Testnet resets](https://developers.stellar.org/docs/networks) and history retention can invalidate references. Use a fresh deployment if the original data is unavailable.
