@@ -53,21 +53,24 @@ async function confirm(record, operation) {
 }
 
 const updates = run.updates;
-assert.equal(updates.length, 4);
-const sequence = [...updates.slice(0, 3), run.approved, updates[3], run.rejected];
+// The original evidence reused two feeds. New runs refresh all three per case.
+const original = updates.length === 4;
+assert.equal(updates.length, original ? 4 : 6);
+const sequence = [...updates.slice(0, 3), run.approved, ...updates.slice(3), run.rejected];
 for (let i = 1; i < sequence.length; ++i) {
   assert.ok(sequence[i].ledger > sequence[i - 1].ledger);
 }
 
-for (const [i, units] of [100, 101, 102, 140].entries()) {
-  const index = Math.min(i, 2);
+const prices = original ? [100, 101, 102, 140] : [100, 101, 102, 100, 101, 140];
+for (const [i, units] of prices.entries()) {
+  const index = original ? Math.min(i, 2) : i % 3;
   const update = updates[i];
   assert.equal(update.id, contracts['oracle' + index].id);
   assert.equal(BigInt(update.raw), BigInt(units) * 10n ** BigInt(deployment.decimals[index]));
   await confirm(update, new Contract(update.id).call('set',
     sc(BigInt(update.raw), { type: 'i128' }), sc(BigInt(update.timestamp), { type: 'u64' })));
 }
-console.log('Four confirmed oracle writes');
+console.log(updates.length, 'confirmed oracle writes');
 
 async function decision(record, expected) {
   const receipt = await confirm(record, new Contract(run.vault).call('borrow'));

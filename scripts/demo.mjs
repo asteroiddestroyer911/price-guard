@@ -31,6 +31,8 @@ await publish(0, 100);
 await publish(1, 101);
 await publish(2, 102);
 await borrow('approved', ['Approved', 101n * 10n ** 18n]);
+await publish(0, 100);
+await publish(1, 101);
 await publish(2, 140);
 await borrow('rejected', ['Rejected', 4]);
 console.log('Both decisions saved to', file);
